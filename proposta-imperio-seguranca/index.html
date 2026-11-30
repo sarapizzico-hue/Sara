@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Império Segurança — Assessoria de Growth · V4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e50914;
+    --alarm: #ff2d2d;
+    --alarm-soft: #ff6a5c;
+    --ok: #9cf0b6;
+    --gold: #ffcf5a;
+    --text: #fff;
+    --muted: rgba(255,255,255,.68);
+    --faint: rgba(255,255,255,.42);
+    --hair: rgba(255,255,255,.14);
+    --hair-strong: rgba(255,255,255,.28);
+    --glass: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+    --glass-red: linear-gradient(160deg, rgba(229,9,20,.32), rgba(229,9,20,.08));
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0c0101; color: var(--text); }
+  body { font-family: "IBM Plex Sans", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font-family: inherit; }
+  #viewport { position: fixed; inset: 0; overflow: hidden; background: #0c0101; }
+  #deck {
+    --deck-scale: 1;
+    position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; overflow: hidden;
+    transform: translate(-50%, -50%) scale(var(--deck-scale)); transform-origin: center;
+    background: #140102; box-shadow: 0 30px 100px #000a;
+  }
+  .slide {
+    position: absolute; inset: 0; padding: 76px 80px 64px;
+    display: flex; flex-direction: column; opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  .slide.active { opacity: 1; visibility: visible; pointer-events: auto; }
+  .slide > * { position: relative; z-index: 2; }
+  .bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 92% -10%, rgba(229,9,20,.38), transparent 50%),
+      linear-gradient(105deg, #1c0306, #120102 58%);
+  }
+  .chapter {
+    position: absolute; top: 26px; left: 80px; right: 80px;
+    display: flex; justify-content: space-between;
+    font: 14px/1.2 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
+  }
+  .chapter span:first-child { color: var(--alarm-soft); }
+  .chapter span:first-child::before {
+    content: ""; display: inline-block; width: 22px; height: 2px;
+    background: currentColor; vertical-align: middle; margin-right: 12px;
+  }
+  h1 { margin: 0 0 10px; font-size: 54px; line-height: .98; letter-spacing: -.035em; font-weight: 600; }
+  .lede { margin: 0; font-size: 22px; line-height: 1.35; font-weight: 300; color: var(--muted); max-width: 52ch; }
+  .head { margin-bottom: 18px; }
+  .kicker { font: 13px/1.2 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--alarm-soft); }
+  .glass {
+    background: var(--glass); border: 1px solid var(--hair); border-radius: var(--radius);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .glass.hot { background: var(--glass-red); border-color: rgba(255,90,76,.5); }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+  .source { margin-top: auto; padding-top: 10px; font: 13px/1.35 "IBM Plex Mono", monospace; color: var(--faint); }
+  .notes { display: none; }
+  .ok { color: var(--ok); }
+
+  .cover { flex: 1; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .cover h1 { font-size: 78px; max-width: 12ch; }
+  .cover .call { margin-top: 22px; font-size: 28px; line-height: 1.25; font-weight: 500; max-width: 18ch; }
+  .cover .call em { font-style: normal; color: var(--alarm); }
+  .cover-card { padding: 28px 30px; }
+  .cover-card p { margin: 0; font-size: 22px; line-height: 1.4; }
+  .cover-card p + p { margin-top: 14px; color: var(--muted); font-weight: 300; }
+
+  .grid4 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
+  .pain { padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .pain .n { font: 13px "IBM Plex Mono", monospace; color: var(--alarm-soft); }
+  .pain h3 { margin: 0; font-size: 26px; letter-spacing: -.02em; font-weight: 600; }
+  .pain p { margin: 0; font-size: 18px; line-height: 1.35; color: var(--muted); }
+
+  .grid6 { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-content: center; }
+  .hit { padding: 18px 20px; }
+  .hit .from { font: 12px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--alarm-soft); }
+  .hit h3 { margin: 8px 0 6px; font-size: 24px; font-weight: 600; }
+  .hit p { margin: 0; font-size: 16px; line-height: 1.35; color: var(--muted); }
+
+  .fr-planta { flex: 1; display: grid; grid-template-columns: 100px 1fr 100px; gap: 14px; align-items: stretch; min-height: 0; }
+  .fr-io { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+  .fr-io b { font-size: 18px; }
+  .fr-io span { font-size: 13px; color: var(--muted); line-height: 1.25; }
+  .chip {
+    width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.08); border: 1px solid var(--hair); font-weight: 600;
+  }
+  .fr-io.out .chip { background: var(--red); border-color: var(--red); box-shadow: 0 0 32px rgba(229,9,20,.6); }
+  .fr-sets { display: grid; grid-template-columns: 1fr 2fr 2fr 2fr; gap: 10px; }
+  .fr-set { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .fr-set > header {
+    padding: 8px 12px; border-radius: 12px;
+    border: 1px solid rgba(255,140,110,.45); background: rgba(229,9,20,.16);
+    font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #ffc9b8;
+  }
+  .fr-ms { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; flex: 1; }
+  .fr-m {
+    padding: 12px; border-radius: 16px; min-height: 132px;
+    background: linear-gradient(170deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+    border: 1px solid var(--hair-strong); display: flex; flex-direction: column; gap: 4px;
+  }
+  .fr-m .k { font: 12px "IBM Plex Mono", monospace; color: var(--alarm-soft); }
+  .fr-m b { font-size: 20px; line-height: 1.1; }
+  .fr-m p { margin: 4px 0 0; font-size: 14px; color: var(--muted); line-height: 1.3; }
+  .fr-m.hot { background: linear-gradient(170deg, rgba(229,9,20,.4), rgba(229,9,20,.1)); border-color: #ff5a4c; }
+  .fr-belt {
+    height: 36px; border-radius: 10px; overflow: hidden; border: 1px solid var(--hair);
+    background: repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 14px, rgba(255,255,255,.08) 14px 18px);
+    display: flex; align-items: center; justify-content: space-around;
+  }
+  .slide.active .fr-belt { animation: belt 1.4s linear infinite; }
+  @keyframes belt { to { background-position: 18px 0; } }
+  .mat { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+  .mat.ore { background: radial-gradient(circle at 40% 40%, #ffb15a, #e5480f); border-radius: 40% 60%; }
+  .mat.cube { background: linear-gradient(135deg, #ffd9a8, #ff7a3a); }
+  .mat.coin { border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3b0, var(--gold) 50%, #c98a12); }
+  .fr-back {
+    margin-top: 10px; align-self: center; padding: 8px 16px; border-radius: 999px;
+    background: #2a0a04; border: 1px solid rgba(255,207,90,.45); color: #ffe3a3; font-size: 16px;
+  }
+
+  .map { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .row {
+    display: grid; grid-template-columns: 1.15fr .9fr 1.15fr .95fr; gap: 10px; align-items: stretch;
+  }
+  .row span, .row b, .row p { margin: 0; }
+  .cell { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--hair); background: rgba(255,255,255,.04); }
+  .cell.pain { background: var(--glass-red); border-color: rgba(255,90,76,.45); }
+  .cell b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .cell p, .cell span { font-size: 15px; line-height: 1.3; color: var(--muted); }
+  .hd { font: 12px "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 0 4px 4px; }
+
+  .why { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-content: center; }
+  .why article { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .why h3 { margin: 0; font-size: 26px; }
+  .why .bad { color: #ffb4a8; font-size: 17px; line-height: 1.35; }
+  .why .good { margin-top: auto; color: var(--ok); font-size: 17px; line-height: 1.35; }
+
+  .flow { flex: 1; display: flex; align-items: stretch; gap: 8px; }
+  .node { flex: 1; padding: 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .node .k { font: 12px "IBM Plex Mono", monospace; color: var(--alarm-soft); letter-spacing: .06em; text-transform: uppercase; }
+  .node b { font-size: 20px; }
+  .node p { margin: 0; font-size: 15px; line-height: 1.3; color: var(--muted); }
+  .node .who { margin-top: auto; font-size: 14px; color: var(--ok); }
+  .slide[data-name="Como ficará"] .flow { flex: 1 1 auto; }
+  .slide[data-name="Como ficará"] .source { margin-top: 12px; }
+  .squad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px; }
+  .sq { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .sq .k { font: 11px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--alarm-soft); }
+  .sq b { font-size: 16px; line-height: 1.15; }
+  .sq p { margin: 0; font-size: 13px; line-height: 1.3; color: var(--muted); }
+  .arrow { align-self: center; color: var(--alarm-soft); font-size: 22px; }
+  .hip {
+    display: inline-block; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .12em;
+    text-transform: uppercase; background: var(--red); color: #fff; border-radius: 999px; padding: 4px 10px;
+  }
+
+  .refs { display: flex; flex-direction: column; }
+  .ref {
+    display: grid; grid-template-columns: 300px 1fr auto; gap: 14px; align-items: center;
+    padding: 7px 0; border-top: 1px solid var(--hair);
+  }
+  .ref b { font-size: 18px; font-weight: 550; }
+  .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--alarm); }
+  .ref-val { font-size: 20px; font-weight: 650; }
+  .sumline { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-top: 12px; }
+  .sumline .big { font-size: 56px; font-weight: 600; line-height: .9; }
+
+  .offers { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: center; }
+  .offer { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .offer .price { font-size: 40px; font-weight: 600; line-height: 1; }
+  .offer .sub { font-size: 16px; color: var(--muted); }
+  .offer ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .offer li { font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .offer li::before { content: "· "; color: var(--alarm-soft); }
+  .total {
+    display: grid; grid-template-columns: 1.2fr .8fr; gap: 14px; margin-top: 14px;
+  }
+  .total article { padding: 16px 20px; }
+  .total .price { font-size: 44px; font-weight: 600; line-height: 1; margin-top: 4px; }
+  .total p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+
+  .roles { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
+  .role { padding: 22px 24px; display: grid; grid-template-columns: 250px 1fr; gap: 16px; align-items: start; }
+  .role .tag { font: 12px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--alarm-soft); }
+  .role h3 { margin: 6px 0 0; font-size: 26px; letter-spacing: -.02em; white-space: nowrap; }
+  .role p { margin: 0 0 8px; font-size: 18px; line-height: 1.35; color: var(--muted); }
+  .role p strong { color: #fff; font-weight: 600; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .step { padding: 18px 16px; }
+  .step .n { font: 13px "IBM Plex Mono", monospace; color: var(--alarm-soft); }
+  .step h3 { margin: 8px 0; font-size: 24px; }
+  .step p { margin: 0; font-size: 17px; line-height: 1.35; color: var(--muted); }
+  .gains { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .gain { padding: 18px 18px 16px; }
+  .gain span { font: 12px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ok); }
+  .gain h3 { margin: 8px 0 6px; font-size: 24px; }
+  .gain p { margin: 0; font-size: 17px; line-height: 1.35; color: var(--muted); }
+  .money { flex: 1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 16px; min-height: 0; }
+  .stack { padding: 26px 28px; display: flex; flex-direction: column; }
+  .stack h3 { margin: 0 0 14px; font-size: 28px; }
+  .stack ul { margin: 0; padding: 0; list-style: none; }
+  .stack li { font-size: 18px; line-height: 1.4; color: var(--muted); margin: 0 0 10px; }
+  .cond {
+    padding: 26px 30px; display: flex; flex-direction: column;
+    background: radial-gradient(ellipse at 100% 0%, rgba(229,9,20,.45), transparent 55%), linear-gradient(165deg, #2a0709, #140102 70%);
+    border: 1px solid rgba(229,9,20,.65); border-radius: 20px;
+  }
+  .mnote { margin: 0 0 14px; font-size: 16px; line-height: 1.35; color: var(--muted); }
+  .quote { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--hair); color: var(--muted); font-size: 16px; }
+  .quote b { color: #fff; font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+  .hero { margin-top: 18px; font-size: 68px; font-weight: 600; letter-spacing: -.04em; line-height: .95; }
+  .hero small { display: block; margin-top: 10px; font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .when { margin-top: auto; font-size: 18px; line-height: 1.4; color: #ffe3a3; }
+
+  .chrome {
+    position: absolute; left: 80px; right: 80px; bottom: 18px; z-index: 6;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 14px "IBM Plex Mono", monospace; color: var(--faint);
+  }
+  .chrome b { color: #fff; }
+  .chrome button {
+    height: 34px; margin-left: 8px; border-radius: 999px; padding: 0 12px;
+    border: 1px solid var(--hair); background: rgba(0,0,0,.35); color: #fff; cursor: pointer;
+  }
+  .drawer {
+    display: none; position: fixed; z-index: 8; left: 20px; right: 20px; bottom: 16px;
+    max-width: 880px; background: #fff; color: #1a070c; border-radius: 14px; padding: 12px 16px;
+  }
+  body.show-notes .drawer { display: block; }
+  .drawer h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a4038; }
+  .drawer p { margin: 0; font-size: 15px; line-height: 1.4; }
+  @media (prefers-reduced-motion: reduce) {
+    .slide.active .fr-belt { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="deck">
+<section class="slide active" data-name="Capa">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4</span><span>Proposta comercial</span></div>
+  <div class="cover">
+    <div>
+      <p class="kicker">Império Segurança</p>
+      <h1>Crescer com autoridade.</h1>
+      <p class="call">Assessoria de Growth para <em>posicionar, gerar oportunidade</em> e ligar o marketing à venda.</p>
+    </div>
+    <article class="glass cover-card">
+      <p>Em segurança, a escolha passa por confiança, credibilidade e clareza de valor.</p>
+      <p>Account, Growth, copy e design na mesma leitura. O fechamento continua com o comercial da Império Segurança.</p>
+    </article>
+  </div>
+  <aside class="notes"><p>Abrir pela escolha do segmento: confiança e valor. Não prometer faturamento. Quem mais decide nesta sala?</p></aside>
+</section>
+
+<section class="slide" data-name="Cenário">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4 · Império Segurança</span><span>Cenário e oportunidade</span></div>
+  <header class="head">
+    <h1>Confiança decide. Valor sustenta.</h1>
+    <p class="lede">Quem contrata segurança compara risco, reputação e a clareza da oferta. Sem isso, a conversa cai no preço.</p>
+  </header>
+  <div class="grid4">
+    <article class="glass hot pain"><span class="n">01 · Confiança</span><h3>A escolha nasce da credibilidade.</h3><p>Proteger patrimônio e pessoas pede autoridade percebida. A mensagem precisa sustentar essa decisão antes do orçamento.</p></article>
+    <article class="glass hot pain"><span class="n">02 · Valor</span><h3>O preço não pode ser o único argumento.</h3><p>Quando a diferença não aparece, a oportunidade chega rasa. Percepção de valor separa proposta de orçamento.</p></article>
+    <article class="glass hot pain"><span class="n">03 · Diferenciação</span><h3>A autoridade não chega.</h3><p>Se a confiança fica implícita, o critério da escolha permanece invisível. O mercado compara nomes parecidos.</p></article>
+    <article class="glass hot pain"><span class="n">04 · Demanda</span><h3>A conversa começa no número.</h3><p>Sem diferença visível, o comercial defende valor tarde. Mais alcance repete o mesmo discurso.</p></article>
+  </div>
+  <aside class="notes"><p>Leitura do segmento, não da operação. Nenhuma cifra foi estimada. Qual destas pesa mais para a Império?</p></aside>
+</section>
+
+<section class="slide" data-name="Pilares">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4 · Império Segurança</span><span>O que estruturar</span></div>
+  <header class="head">
+    <h1>Quatro pilares. Uma direção comercial.</h1>
+    <p class="lede">Estratégia, autoridade, demanda e leitura na mesma direção. É assim que o marketing passa a servir a venda.</p>
+  </header>
+  <div class="grid4">
+    <article class="glass pain"><span class="n">01 · Estratégia</span><h3>O objetivo comercial puxa a ação.</h3><p>A semana nasce do que a venda precisa avançar. Marketing e meta comercial ficam na mesma mesa.</p></article>
+    <article class="glass pain"><span class="n">02 · Autoridade</span><h3>A marca sustenta a confiança.</h3><p>Posicionamento, argumento e presença visual no mesmo critério: credibilidade e percepção de valor.</p></article>
+    <article class="glass pain"><span class="n">03 · Demanda</span><h3>A oportunidade chega com contexto.</h3><p>Gerar interesse em quem decide e qualificar antes da conversa. O comercial recebe um contato com motivo.</p></article>
+    <article class="glass pain"><span class="n">04 · Leitura</span><h3>O dado corrige a próxima ação.</h3><p>Indicador, otimização e o retorno do que aproximou uma oportunidade da venda.</p></article>
+  </div>
+  <aside class="notes"><p>Estes pilares organizam o trabalho. Não descrevem a operação atual. A venda continua com a Império.</p></aside>
+</section>
+
+<section class="slide" data-name="Esteira">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4 · Império Segurança</span><span>A solução</span></div>
+  <header class="head">
+    <h1>Uma esteira. Um crescimento.</h1>
+    <p class="lede">Posicionamento, campanha e argumento saem juntos. O que gerou oportunidade qualificada volta para a próxima ação e para o comercial.</p>
+  </header>
+  <div class="flow">
+    <article class="glass node"><span class="k">Entra</span><b>Mercado</b><p>Quem ainda compara no escuro.</p></article>
+    <span class="arrow">→</span>
+    <article class="glass node"><span class="k">01 · Exposição</span><b>Oferta com critério</b><p>Canal, mensagem e peça saem com a mesma promessa de confiança e valor.</p><p class="who">Growth, copy e design</p></article>
+    <span class="arrow">→</span>
+    <article class="glass hot node"><span class="k">02 · Leitura</span><b>Chega no comercial</b><p>O que avançou, o que qualificou e o que a próxima semana repete ficam na mesma conversa.</p><p class="who">Account Manager</p></article>
+    <span class="arrow">→</span>
+    <article class="glass node"><span class="k">Volta</span><b>Retorno</b><p>A leitura alimenta a próxima exposição.</p></article>
+  </div>
+  <p class="source">O fechamento continua com o comercial da Império Segurança. Verba de mídia não entra nesta assessoria.</p>
+  <aside class="notes"><p>Uma linha só. O que você entendeu que muda na semana? A venda não está no nosso escopo.</p></aside>
+</section>
+
+<section class="slide" data-name="Time">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4 · Império Segurança</span><span>O time</span></div>
+  <header class="head">
+    <h1>Quatro frentes. O mesmo crescimento.</h1>
+    <p class="lede">Estrutura integrada. Cada profissional numa responsabilidade. Todos ligados ao crescimento da Império Segurança.</p>
+  </header>
+  <div class="roles">
+    <article class="glass role"><div><div class="tag">Condução</div><h3>Account Manager</h3></div><div><p><strong>Olha a conta.</strong> Direciona a estratégia, sustenta o relacionamento e acompanha o indicador.</p><p>Na prática, liga o que o marketing executa ao que o comercial precisa avançar.</p></div></article>
+    <article class="glass role"><div><div class="tag">Inteligência</div><h3>Growth</h3></div><div><p><strong>Olha o crescimento.</strong> Lê o dado, aponta a oportunidade e planeja a campanha.</p><p>Na prática, otimiza a performance com a mesma oferta da mensagem e da peça.</p></div></article>
+    <article class="glass role"><div><div class="tag">Argumento</div><h3>Copywriter</h3></div><div><p><strong>Olha a mensagem.</strong> Constrói o argumento, a oferta e o texto que pede a conversa.</p><p>Na prática, a comunicação carrega confiança, valor e um caminho claro de avanço.</p></div></article>
+    <article class="glass role"><div><div class="tag">Presença</div><h3>Designer</h3></div><div><p><strong>Olha a peça.</strong> Traduz o posicionamento em criativo e material de campanha.</p><p>Na prática, o que a pessoa vê sustenta a mesma oferta do canal e do texto.</p></div></article>
+  </div>
+  <p class="source">Acesso à estrutura da assessoria, não quatro contratações em tempo cheio dentro da Império Segurança.</p>
+  <aside class="notes"><p>Account conduz. Growth lê. Copy argumenta. Design sustenta. O objetivo é um só: crescimento.</p></aside>
+</section>
+
+<section class="slide" data-name="Condução">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4 · Império Segurança</span><span>Como trabalhamos</span></div>
+  <header class="head">
+    <h1>Cada ciclo devolve um sinal.</h1>
+    <p class="lede">Estratégia, execução, acompanhamento e otimização na mesma semana. O comercial permanece na leitura.</p>
+  </header>
+  <div class="steps">
+    <article class="glass step"><div class="n">01</div><h3>A direção abre.</h3><p>O objetivo comercial define a oferta da semana.</p></article>
+    <article class="glass step"><div class="n">02</div><h3>A exposição roda.</h3><p>Canal, argumento e peça entram com a mesma oferta.</p></article>
+    <article class="glass step"><div class="n">03</div><h3>A leitura volta.</h3><p>O que qualificou, o que avançou e o que não segue.</p></article>
+    <article class="glass step"><div class="n">04</div><h3>O time ajusta.</h3><p>A próxima ação nasce desse indicador. O comercial recebe o contexto.</p></article>
+  </div>
+  <div class="gains">
+    <article class="glass gain"><span>O que buscamos</span><h3>Autoridade percebida.</h3><p>Confiança, credibilidade e valor visíveis antes da conversa de preço.</p></article>
+    <article class="glass gain"><span>O que buscamos</span><h3>Oportunidade com contexto.</h3><p>Demanda mais perto de uma conversa que o comercial conduz.</p></article>
+    <article class="glass gain"><span>O que buscamos</span><h3>Crescimento que aprende.</h3><p>A ação seguinte usa o sinal da anterior. O ciclo não recomeça no escuro.</p></article>
+  </div>
+  <p class="source">O que a estrutura busca construir. Volume, contrato e faturamento não estão garantidos. Nenhuma projeção de venda foi feita.</p>
+  <aside class="notes"><p>Com as palavras dele: o que muda na semana? Depois, viabilizar o trabalho. Sem perguntar se faz sentido.</p></aside>
+</section>
+
+<section class="slide" data-name="Mercado">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4 · Referência de mercado</span><span>Ainda não é o preço</span></div>
+  <header class="head">
+    <h1>Quatro funções, cada uma no seu mercado.</h1>
+    <p class="lede">Salário de referência em tempo cheio. Ainda não é o investimento desta assessoria.</p>
+  </header>
+  <div class="refs">
+    <div class="ref"><b>Account Manager</b><span class="bar"><i style="width:83.33%"></i></span><span class="ref-val num">R$ 10.000,00</span></div>
+    <div class="ref"><b>Growth</b><span class="bar"><i style="width:100%"></i></span><span class="ref-val num">R$ 12.000,00</span></div>
+    <div class="ref"><b>Designer</b><span class="bar"><i style="width:78.33%"></i></span><span class="ref-val num">R$ 9.400,00</span></div>
+    <div class="ref"><b>Copywriter</b><span class="bar"><i style="width:62.5%"></i></span><span class="ref-val num">R$ 7.500,00</span></div>
+  </div>
+  <div class="sumline">
+    <div><span class="kicker">Soma mensal da referência</span><div class="big num">R$ 38.900,00</div></div>
+    <p class="source" style="margin:0;max-width:46ch">Seis meses dessa referência: R$ 233.400,00. Conta sobre a faixa mensal, não dado do período na fonte. Folha cheia, não o preço desta proposta.</p>
+  </div>
+  <p class="source">Faixas do Glassdoor, só como referência. A linha de Growth usa a faixa de gestor de tráfego. Não são cotação oficial nem valor garantido pela plataforma.</p>
+  <aside class="notes"><p>Bloco a bloco. Não falar o nosso preço ainda. Se um salário passar a mensalidade, a referência é folha cheia e a mensalidade é acesso à estrutura.</p></aside>
+</section>
+
+<section class="slide" data-name="Investimento">
+  <div class="bg"></div>
+  <div class="chapter"><span>V4 · Investimento</span><span>Depois da referência</span></div>
+  <header class="head" style="margin-bottom:12px">
+    <h1>A estrutura, e a janela de hoje.</h1>
+    <p class="lede">A folha de mercado é R$ 38.900,00 por mês. O número de baixo é o acesso a essa estrutura.</p>
+  </header>
+  <div class="money">
+    <article class="glass stack">
+      <h3>O que entra nesta assessoria</h3>
+      <ul>
+        <li>Account Manager na conta, no indicador e na ponte com o comercial.</li>
+        <li>Growth na inteligência, na campanha e na otimização.</li>
+        <li>Copywriter no argumento. Designer na peça.</li>
+        <li>Posicionamento, demanda qualificada e leitura na mesma cadência.</li>
+        <li>O retorno do que funcionou para a ação seguinte.</li>
+      </ul>
+      <p class="source" style="margin-top:auto">Fora: verba de mídia, o fechamento comercial da Império Segurança, implementação de CRM, site e qualquer promessa de volume, contrato ou faturamento.</p>
+    </article>
+    <article class="cond">
+      <p class="mnote">Referência de mercado · folha cheia · R$ 38.900,00 por mês</p>
+      <div class="quote">
+        <span>Investimento original da assessoria · por mês<br>Seis meses: R$ 53.924,70</span>
+        <b class="num">R$ 8.987,45</b>
+      </div>
+      <p class="kicker" style="margin-top:18px">Encerramento da Black Friday</p>
+      <div class="hero num">R$ 6.702,91<small>por mês · seis meses de assessoria de Growth<br>Composição do período: R$ 40.217,46</small></div>
+      <p class="when">Condição exclusiva, válida somente hoje, 30 de novembro de 2026. Uma oportunidade de estruturar o crescimento da Império Segurança com a equipe de Growth. Fora desta data, permanece o investimento original.</p>
+    </article>
+  </div>
+  <aside class="notes"><p>Retomar a folha de R$ 38.900 e então a condição de hoje. Só hoje, 30 de novembro. Fora da data, volta o original. Silêncio depois do número.</p></aside>
+</section>
+<div class="chrome">
+  <div><b id="pos">01</b> <span id="sname">Capa</span></div>
+  <div>
+    <button type="button" id="full">Tela cheia</button>
+    <button type="button" id="prev" aria-label="Anterior">←</button>
+    <button type="button" id="next" aria-label="Próxima">→</button>
+  </div>
+</div>
+</div></div>
+<div class="drawer"><h3>Nota</h3><p id="note"></p></div>
+<script>
+(function () {
+  const deck = document.getElementById("deck");
+  const slides = [...document.querySelectorAll(".slide")];
+  const pos = document.getElementById("pos");
+  const sname = document.getElementById("sname");
+  const note = document.getElementById("note");
+  let i = 0;
+  function fit() {
+    const w = window.visualViewport?.width || innerWidth;
+    const h = window.visualViewport?.height || innerHeight;
+    deck.style.setProperty("--deck-scale", Math.max(.1, Math.min((w - 8) / 1600, (h - 8) / 900)));
+  }
+  function render() {
+    slides.forEach((s, n) => s.classList.toggle("active", n === i));
+    pos.textContent = String(i + 1).padStart(2, "0");
+    sname.textContent = slides[i].dataset.name + " · " + String(slides.length).padStart(2, "0");
+    note.textContent = slides[i].querySelector(".notes p").textContent;
+    document.getElementById("prev").disabled = i === 0;
+    document.getElementById("next").disabled = i === slides.length - 1;
+    if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
+  }
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    render();
+  }
+  document.getElementById("prev").onclick = () => go(i - 1);
+  document.getElementById("next").onclick = () => go(i + 1);
+  document.getElementById("full").onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  };
+  addEventListener("keydown", (e) => {
+    const k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || (k === " " && e.target === document.body)) { e.preventDefault(); go(i + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(i - 1); }
+    else if (k === "n" || k === "N") document.body.classList.toggle("show-notes");
+    else if (k === "f" || k === "F") document.getElementById("full").click();
+    else if (k === "Escape") document.body.classList.remove("show-notes");
+  });
+  addEventListener("resize", fit);
+  window.visualViewport?.addEventListener("resize", fit);
+  addEventListener("hashchange", () => {
+    const h = parseInt(location.hash.slice(1), 10);
+    if (h >= 1 && h <= slides.length) { i = h - 1; render(); }
+  });
+  const start = parseInt(location.hash.slice(1), 10);
+  if (start >= 1 && start <= slides.length) i = start - 1;
+  fit();
+  render();
+})();
+</script>
+</body>
+</html>

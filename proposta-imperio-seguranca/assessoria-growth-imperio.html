@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Império Segurança — Assessoria de Growth · V4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #1a0506; }
+  body {
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @media screen {
+    body { padding: 16px 0 48px; }
+    .page { margin: 16px auto; box-shadow: 0 24px 70px #000; }
+  }
+  .page {
+    width: 297mm;
+    height: 210mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background:
+      radial-gradient(ellipse at 100% -10%, rgba(229,9,20,.34), transparent 46%),
+      linear-gradient(105deg, #1c0306 0%, #120102 62%);
+    padding: 14mm 16mm 13mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 11px/1 "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.42);
+    margin-bottom: 8mm;
+  }
+  .bar b { color: #ff6a5c; font-weight: 600; }
+  .bar b::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  h1 {
+    margin: 0 0 3mm;
+    font-size: 34px;
+    line-height: 1.02;
+    letter-spacing: -.03em;
+    font-weight: 600;
+  }
+  .lede {
+    margin: 0;
+    max-width: 78ch;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 300;
+    color: rgba(255,255,255,.72);
+  }
+  .kicker {
+    margin: 0 0 3mm;
+    font: 12px/1 "IBM Plex Mono", monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #ff6a5c;
+  }
+  .foot {
+    margin-top: auto;
+    padding-top: 4mm;
+    font: 11px/1.35 "IBM Plex Mono", monospace;
+    color: rgba(255,255,255,.42);
+  }
+  .glass {
+    background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .hot {
+    background: linear-gradient(160deg, rgba(229,9,20,.32), rgba(229,9,20,.08));
+    border-color: rgba(255,90,76,.5);
+  }
+  .ok { color: #9cf0b6; }
+
+  .cover {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 14mm;
+    align-items: center;
+  }
+  .cover h1 { font-size: 58px; max-width: 12ch; letter-spacing: -.04em; }
+  .cover .call {
+    margin: 6mm 0 0;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 500;
+    max-width: 24ch;
+  }
+  .cover .call em { font-style: normal; color: #e50914; }
+  .cover-card { padding: 8mm 8mm 7mm; }
+  .cover-card p { margin: 0; font-size: 18px; line-height: 1.4; }
+  .cover-card p + p { margin-top: 4mm; color: rgba(255,255,255,.7); font-weight: 300; }
+  .mark {
+    display: inline-block;
+    margin-top: 7mm;
+    padding: 2mm 4mm;
+    border-radius: 999px;
+    border: 1px solid rgba(255,207,90,.45);
+    color: #ffe3a3;
+    font: 12px/1.2 "IBM Plex Mono", monospace;
+    letter-spacing: .04em;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin-top: 6mm;
+  }
+  .pain { padding: 6mm 6mm 5mm; }
+  .pain .n { font: 12px "IBM Plex Mono", monospace; color: #ff6a5c; letter-spacing: .06em; }
+  .pain h2 { margin: 2mm 0; font-size: 24px; letter-spacing: -.02em; font-weight: 600; }
+  .pain p { margin: 0; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.72); }
+  .three {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    margin-top: 5mm;
+  }
+  .hit { padding: 5mm 5mm 4.5mm; }
+  .hit span { font: 11px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: #ff6a5c; }
+  .hit h3 { margin: 2mm 0 1.5mm; font-size: 18px; font-weight: 600; }
+  .hit p { margin: 0; font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.7); }
+
+  .flow {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 34mm 1fr 28mm 1fr 28mm 1fr;
+    gap: 3mm;
+    align-items: stretch;
+    margin-top: 6mm;
+  }
+  .station, .io {
+    border-radius: 16px;
+    padding: 5mm;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+    min-width: 0;
+  }
+  .io { align-items: center; justify-content: center; text-align: center; }
+  .io b { font-size: 16px; }
+  .io span { font-size: 12px; color: rgba(255,255,255,.65); line-height: 1.3; }
+  .chip {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.16);
+    font-weight: 600;
+  }
+  .io.out .chip { background: #e50914; border-color: #e50914; }
+  .station .k { font: 12px "IBM Plex Mono", monospace; color: #ff6a5c; }
+  .station h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+  .station p { margin: 0; font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.72); }
+  .station .who { margin-top: auto; font-size: 13px; color: #9cf0b6; }
+  .arrow {
+    align-self: center;
+    text-align: center;
+    color: #ff6a5c;
+    font-size: 22px;
+  }
+
+  .roles {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin-top: 5mm;
+    align-content: start;
+  }
+  .role { padding: 5mm 6mm; display: grid; grid-template-columns: 42mm 1fr; gap: 4mm; align-items: start; }
+  .role .tag { font: 11px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #ff6a5c; }
+  .role h2 { margin: 1.5mm 0 0; font-size: 20px; letter-spacing: -.02em; }
+  .role p { margin: 0 0 1.5mm; font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.74); }
+  .role p strong { color: #fff; font-weight: 600; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
+    margin-top: 5mm;
+  }
+  .step { padding: 5mm; min-height: 42mm; }
+  .step .n { font: 12px "IBM Plex Mono", monospace; color: #ff6a5c; }
+  .step h2 { margin: 2mm 0; font-size: 18px; }
+  .step p { margin: 0; font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.72); }
+  .gains {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 4mm;
+    margin-top: 4mm;
+  }
+  .gain { padding: 5mm; }
+  .gain span { font: 11px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #9cf0b6; }
+  .gain h3 { margin: 2mm 0 1.5mm; font-size: 18px; }
+  .gain p { margin: 0; font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.74); }
+
+  .money {
+    flex: 1;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 6mm;
+    margin-top: 4mm;
+    min-height: 0;
+  }
+  .stack { padding: 6mm 6mm 5mm; display: flex; flex-direction: column; gap: 3mm; }
+  .stack h2 { margin: 0; font-size: 20px; }
+  .stack li { font-size: 14px; line-height: 1.4; color: rgba(255,255,255,.75); margin: 0 0 1.5mm; }
+  .stack ul { margin: 0; padding: 0; list-style: none; }
+  .offer {
+    padding: 6mm 7mm;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(229,9,20,.45), transparent 55%),
+      linear-gradient(165deg, #2a0709, #140102 70%);
+    border: 1px solid rgba(229,9,20,.65);
+    border-radius: 18px;
+  }
+  .ref {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6mm;
+    padding-bottom: 4mm;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.62);
+    font-size: 14px;
+  }
+  .ref b { color: #fff; font-size: 18px; font-weight: 550; }
+  .price {
+    margin-top: 5mm;
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: .95;
+  }
+  .price small { display: block; margin-top: 2mm; font-size: 16px; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.75); }
+  .when {
+    margin-top: auto;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #ffe3a3;
+  }
+
+  .mrefs { margin-top: 5mm; display: flex; flex-direction: column; }
+  .mref {
+    display: grid;
+    grid-template-columns: 52mm 1fr auto;
+    gap: 5mm;
+    align-items: center;
+    padding: 3.4mm 0;
+    border-top: 1px solid rgba(255,255,255,.14);
+  }
+  .mref b { font-size: 18px; font-weight: 550; }
+  .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #e50914; }
+  .mval { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .sumline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10mm;
+    margin-top: 6mm;
+  }
+  .sumline .big { font-size: 48px; font-weight: 600; letter-spacing: -.04em; line-height: .95; }
+  .sumline p { margin: 0; max-width: 48ch; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.68); }
+  .mnote { margin: 0 0 4mm; font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.62); }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="bar"><b>V4</b><span>Proposta comercial</span></div>
+  <div class="cover">
+    <div>
+      <p class="kicker">Império Segurança</p>
+      <h1>Crescer com autoridade.</h1>
+      <p class="call">Assessoria de Growth para <em>posicionar, gerar oportunidade</em> e ligar o marketing à venda.</p>
+      <div class="mark">Seis meses · estrutura integrada</div>
+    </div>
+    <article class="glass cover-card">
+      <p>Em segurança, a escolha passa por confiança, credibilidade e clareza de valor.</p>
+      <p>Account, Growth, copy e design na mesma leitura. O fechamento continua com o comercial da Império Segurança.</p>
+    </article>
+  </div>
+  <p class="foot">V4 · Império Segurança · Assessoria de Growth</p>
+</section>
+
+<section class="page">
+  <div class="bar"><b>V4 · Império Segurança</b><span>02 · Cenário e oportunidade</span></div>
+  <h1>Confiança decide. Valor sustenta.</h1>
+  <p class="lede">Quem contrata segurança compara risco, reputação e a clareza da oferta. Sem isso, a conversa cai no preço.</p>
+  <div class="two">
+    <article class="glass hot pain">
+      <div class="n">01 · Confiança</div>
+      <h2>A escolha nasce da credibilidade.</h2>
+      <p>Proteger patrimônio e pessoas pede autoridade percebida. A mensagem precisa sustentar essa decisão antes do orçamento.</p>
+    </article>
+    <article class="glass hot pain">
+      <div class="n">02 · Valor</div>
+      <h2>O preço não pode ser o único argumento.</h2>
+      <p>Quando a diferença não aparece, a oportunidade chega rasa. Percepção de valor separa uma proposta de um orçamento.</p>
+    </article>
+  </div>
+  <div class="three">
+    <article class="glass hit">
+      <span>Se a confiança fica implícita</span>
+      <h3>A autoridade não chega.</h3>
+      <p>O critério da escolha permanece invisível. O mercado compara nomes parecidos.</p>
+    </article>
+    <article class="glass hit">
+      <span>Se a oferta não se diferencia</span>
+      <h3>A demanda discute preço.</h3>
+      <p>O comercial defende valor tarde. A conversa já começou no número.</p>
+    </article>
+    <article class="glass hit">
+      <span>As duas juntas</span>
+      <h3>Mais alcance, o mesmo discurso.</h3>
+      <p>A exposição repete a conversa. A campanha seguinte parte do mesmo ponto.</p>
+    </article>
+  </div>
+  <p class="foot">Leitura do segmento de segurança. Nenhum dado operacional, de faturamento ou de resultado da Império Segurança foi estimado.</p>
+</section>
+
+<section class="page">
+  <div class="bar"><b>V4 · Império Segurança</b><span>03 · O que estruturar</span></div>
+  <h1>Quatro pilares. Uma direção comercial.</h1>
+  <p class="lede">Estratégia, autoridade, demanda e leitura na mesma direção. É assim que o marketing passa a servir a venda.</p>
+  <div class="two">
+    <article class="glass pain">
+      <div class="n">01 · Estratégia</div>
+      <h2>O objetivo comercial puxa a ação.</h2>
+      <p>A semana nasce do que a venda precisa avançar. Marketing e meta comercial ficam na mesma mesa.</p>
+    </article>
+    <article class="glass pain">
+      <div class="n">02 · Autoridade</div>
+      <h2>A marca sustenta a confiança.</h2>
+      <p>Posicionamento, argumento e presença visual no mesmo critério: credibilidade e percepção de valor.</p>
+    </article>
+  </div>
+  <div class="two" style="margin-top:4mm">
+    <article class="glass pain">
+      <div class="n">03 · Demanda</div>
+      <h2>A oportunidade chega com contexto.</h2>
+      <p>Gerar interesse em quem decide e qualificar antes da conversa. O comercial recebe um contato com motivo.</p>
+    </article>
+    <article class="glass pain">
+      <div class="n">04 · Leitura</div>
+      <h2>O dado corrige a próxima ação.</h2>
+      <p>Indicador, otimização e o retorno do que aproximou uma oportunidade da venda.</p>
+    </article>
+  </div>
+  <p class="foot">O trabalho dos seis meses organiza estes quatro pilares. A venda continua com a Império Segurança.</p>
+</section>
+
+<section class="page">
+  <div class="bar"><b>V4 · Império Segurança</b><span>04 · A solução</span></div>
+  <h1>Uma esteira. Um crescimento.</h1>
+  <p class="lede">Posicionamento, campanha e argumento saem juntos. O que gerou oportunidade qualificada volta para a próxima ação e para o comercial.</p>
+  <div class="flow">
+    <article class="glass io">
+      <span class="chip">◎</span>
+      <b>Mercado</b>
+      <span>quem ainda compara no escuro</span>
+    </article>
+    <article class="glass station">
+      <span class="k">01 · Exposição</span>
+      <h2>A oferta chega com critério.</h2>
+      <p>Canal, mensagem e peça saem com a mesma promessa de confiança e valor.</p>
+      <p class="who">Growth, copy e design</p>
+    </article>
+    <div class="arrow">→</div>
+    <article class="glass station hot">
+      <span class="k">02 · Leitura</span>
+      <h2>A leitura chega no comercial.</h2>
+      <p>O que avançou, o que qualificou e o que a próxima semana repete ficam na mesma conversa.</p>
+      <p class="who">Account Manager</p>
+    </article>
+    <div class="arrow">→</div>
+    <article class="glass io out">
+      <span class="chip">↻</span>
+      <b>Retorno</b>
+      <span>a leitura alimenta a próxima exposição</span>
+    </article>
+  </div>
+  <p class="foot">O fechamento continua com o comercial da Império Segurança. Verba de mídia não entra nesta assessoria.</p>
+</section>
+
+<section class="page">
+  <div class="bar"><b>V4 · Império Segurança</b><span>05 · O time</span></div>
+  <h1>Quatro frentes. O mesmo crescimento.</h1>
+  <p class="lede">Estrutura integrada. Cada profissional numa responsabilidade. Todos ligados ao crescimento da Império Segurança.</p>
+  <div class="roles">
+    <article class="glass role">
+      <div>
+        <div class="tag">Condução</div>
+        <h2>Account Manager</h2>
+      </div>
+      <div>
+        <p><strong>Olha a conta.</strong> Direciona a estratégia, sustenta o relacionamento e acompanha o indicador.</p>
+        <p>Na prática, liga o que o marketing executa ao que o comercial precisa avançar.</p>
+      </div>
+    </article>
+    <article class="glass role">
+      <div>
+        <div class="tag">Inteligência</div>
+        <h2>Growth</h2>
+      </div>
+      <div>
+        <p><strong>Olha o crescimento.</strong> Lê o dado, aponta a oportunidade e planeja a campanha.</p>
+        <p>Na prática, otimiza a performance com a mesma oferta da mensagem e da peça.</p>
+      </div>
+    </article>
+    <article class="glass role">
+      <div>
+        <div class="tag">Argumento</div>
+        <h2>Copywriter</h2>
+      </div>
+      <div>
+        <p><strong>Olha a mensagem.</strong> Constrói o argumento, a oferta e o texto que pede a conversa.</p>
+        <p>Na prática, a comunicação carrega confiança, valor e um caminho claro de avanço.</p>
+      </div>
+    </article>
+    <article class="glass role">
+      <div>
+        <div class="tag">Presença</div>
+        <h2>Designer</h2>
+      </div>
+      <div>
+        <p><strong>Olha a peça.</strong> Traduz o posicionamento em criativo e material de campanha.</p>
+        <p>Na prática, o que a pessoa vê sustenta a mesma oferta do canal e do texto.</p>
+      </div>
+    </article>
+  </div>
+  <p class="foot">Acesso à estrutura da assessoria, não quatro contratações em tempo cheio dentro da Império Segurança.</p>
+</section>
+
+<section class="page">
+  <div class="bar"><b>V4 · Império Segurança</b><span>06 · Como trabalhamos</span></div>
+  <h1>Cada ciclo devolve um sinal.</h1>
+  <p class="lede">Estratégia, execução, acompanhamento e otimização na mesma semana. O comercial permanece na leitura.</p>
+  <div class="steps">
+    <article class="glass step">
+      <div class="n">01</div>
+      <h2>A direção abre.</h2>
+      <p>O objetivo comercial define a oferta da semana.</p>
+    </article>
+    <article class="glass step">
+      <div class="n">02</div>
+      <h2>A exposição roda.</h2>
+      <p>Canal, argumento e peça entram com a mesma oferta.</p>
+    </article>
+    <article class="glass step">
+      <div class="n">03</div>
+      <h2>A leitura volta.</h2>
+      <p>O que qualificou, o que avançou e o que não segue.</p>
+    </article>
+    <article class="glass step">
+      <div class="n">04</div>
+      <h2>O time ajusta.</h2>
+      <p>A próxima ação nasce desse indicador. O comercial recebe o contexto.</p>
+    </article>
+  </div>
+  <div class="gains">
+    <article class="glass gain">
+      <span>O que buscamos</span>
+      <h3>Autoridade percebida.</h3>
+      <p>Confiança, credibilidade e valor visíveis antes da conversa de preço.</p>
+    </article>
+    <article class="glass gain">
+      <span>O que buscamos</span>
+      <h3>Oportunidade com contexto.</h3>
+      <p>Demanda mais perto de uma conversa que o comercial conduz.</p>
+    </article>
+    <article class="glass gain">
+      <span>O que buscamos</span>
+      <h3>Crescimento que aprende.</h3>
+      <p>A ação seguinte usa o sinal da anterior. O ciclo não recomeça no escuro.</p>
+    </article>
+  </div>
+  <p class="foot">O que a estrutura busca construir. Volume, contrato e faturamento não estão garantidos. Nenhuma projeção de venda foi feita.</p>
+</section>
+
+<section class="page">
+  <div class="bar"><b>V4 · Império Segurança</b><span>07 · Referência de mercado</span></div>
+  <h1>Quatro funções, cada uma no seu mercado.</h1>
+  <p class="lede">Salário de referência em tempo cheio. Ainda não é o investimento desta assessoria.</p>
+  <div class="mrefs">
+    <div class="mref"><b>Account Manager</b><span class="bar"><i style="width:83.33%"></i></span><span class="mval">R$ 10.000,00</span></div>
+    <div class="mref"><b>Growth</b><span class="bar"><i style="width:100%"></i></span><span class="mval">R$ 12.000,00</span></div>
+    <div class="mref"><b>Designer</b><span class="bar"><i style="width:78.33%"></i></span><span class="mval">R$ 9.400,00</span></div>
+    <div class="mref"><b>Copywriter</b><span class="bar"><i style="width:62.5%"></i></span><span class="mval">R$ 7.500,00</span></div>
+  </div>
+  <div class="sumline">
+    <div>
+      <span class="kicker">Soma mensal da referência</span>
+      <div class="big">R$ 38.900,00</div>
+    </div>
+    <p>Seis meses dessa referência: R$ 233.400,00. Conta sobre a faixa mensal, não dado do período na fonte. Folha cheia, não o preço desta proposta.</p>
+  </div>
+  <p class="foot">Faixas do Glassdoor, só como referência. A linha de Growth usa a faixa de gestor de tráfego. Não são cotação oficial nem valor garantido pela plataforma.</p>
+</section>
+
+<section class="page">
+  <div class="bar"><b>V4 · Império Segurança</b><span>08 · Investimento</span></div>
+  <h1>A estrutura, e a janela de hoje.</h1>
+  <p class="lede">A folha de mercado é R$ 38.900,00 por mês. O número de baixo é o acesso a essa estrutura.</p>
+  <div class="money">
+    <article class="glass stack">
+      <h2>O que entra nesta assessoria</h2>
+      <ul>
+        <li>Account Manager na conta, no indicador e na ponte com o comercial.</li>
+        <li>Growth na inteligência, na campanha e na otimização.</li>
+        <li>Copywriter no argumento. Designer na peça.</li>
+        <li>Posicionamento, demanda qualificada e leitura na mesma cadência.</li>
+        <li>O retorno do que funcionou para a ação seguinte.</li>
+      </ul>
+      <p class="foot" style="margin-top:auto">Fora: verba de mídia, o fechamento comercial da Império Segurança, implementação de CRM, site e qualquer promessa de volume, contrato ou faturamento.</p>
+    </article>
+    <article class="offer">
+      <p class="mnote">Referência de mercado · folha cheia · R$ 38.900,00 por mês</p>
+      <div class="ref">
+        <span>Investimento original da assessoria · por mês<br>Seis meses: R$ 53.924,70</span>
+        <b>R$ 8.987,45</b>
+      </div>
+      <p class="kicker" style="margin-top:5mm">Encerramento da Black Friday</p>
+      <div class="price">R$ 6.702,91<small>por mês · seis meses de assessoria de Growth<br>Composição do período: R$ 40.217,46</small></div>
+      <p class="when">Condição exclusiva, válida somente hoje, 30 de novembro de 2026. Uma oportunidade de estruturar o crescimento da Império Segurança com a equipe de Growth. Fora desta data, permanece o investimento original.</p>
+    </article>
+  </div>
+</section>
+
+</body>
+</html>
