@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Passagem de bastão · Nunes &amp; Co</title>
+  <meta name="description" content="Fluxo operacional do fechamento da venda ao agendamento do Kick-off. Nunes & Co, V4 Company." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #e50914;
+      --red-deep: #940009;
+      --orange: #ff481f;
+      --wine: #280001;
+      --cream: #ffebc8;
+      --blush: #efc9c8;
+      --ink: #141414;
+      --muted: #5c5656;
+      --line: rgba(20, 20, 20, .12);
+      --paper: #f5f4f2;
+      --white: #fff;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    .topline {
+      position: sticky; top: 0; z-index: 40; height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--orange) 42%, transparent 78%);
+    }
+    .header {
+      position: sticky; top: 4px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 14px 28px;
+      background: rgba(245, 244, 242, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img {
+      width: 46px; height: 46px; object-fit: contain;
+      background: #fff; border-radius: 12px; border: 1px solid var(--line);
+    }
+    .brand-rule { width: 1px; height: 32px; background: var(--line); }
+    .brand strong { display: block; font-size: 18px; letter-spacing: -.04em; line-height: 1; }
+    .brand small {
+      display: block; margin-top: 3px;
+      font: 700 10px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    }
+    nav { display: flex; gap: 22px; }
+    nav a {
+      font: 700 12px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .06em; text-transform: uppercase;
+      text-decoration: none; color: var(--muted);
+    }
+    nav a:hover { color: var(--red); }
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(90% 120% at 88% 0%, rgba(255, 72, 31, .55), transparent 46%),
+        linear-gradient(145deg, #3a0004 0%, var(--wine) 58%, #120001 100%);
+    }
+    .hero-inner {
+      max-width: 1120px; margin: 0 auto;
+      padding: 72px 28px 64px;
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, .7fr);
+      gap: 48px; align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 18px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      background: rgba(255, 255, 255, .08);
+      font: 700 11px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--cream);
+    }
+    .hero h1 {
+      max-width: 720px;
+      font-size: clamp(48px, 6vw, 84px);
+      line-height: .92; letter-spacing: -.055em; font-weight: 600;
+    }
+    .lede {
+      max-width: 640px; margin-top: 22px;
+      color: rgba(255, 255, 255, .78); font-size: 20px; font-weight: 400; line-height: 1.45;
+    }
+    .stats { display: grid; gap: 12px; }
+    .stat {
+      padding: 18px 18px 16px; border-radius: 18px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .18);
+    }
+    .stat b {
+      display: block; font-size: 36px; letter-spacing: -.04em; line-height: 1; color: var(--cream);
+    }
+    .stat span { display: block; margin-top: 6px; color: rgba(255, 255, 255, .74); font-size: 14px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 64px 28px; }
+    .kicker {
+      font: 700 12px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--red);
+    }
+    h2 {
+      margin: 10px 0 12px;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1; letter-spacing: -.045em; font-weight: 600;
+    }
+    .intro { max-width: 720px; color: var(--muted); font-size: 18px; }
+    .map {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-top: 28px;
+    }
+    .map span, .map i {
+      font-style: normal;
+      font: 700 12px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .map span {
+      padding: 10px 12px; border-radius: 999px;
+      background: var(--white); border: 1px solid var(--line); color: var(--ink);
+    }
+    .map span.hot { background: var(--red); border-color: var(--red); color: #fff; }
+    .map i { color: var(--red); }
+    .rail { list-style: none; margin: 36px 0 0; padding: 0; }
+    .rail li {
+      display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px;
+    }
+    .rail .axis { display: flex; flex-direction: column; align-items: center; }
+    .num {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; flex: none;
+      background: var(--wine); color: #fff;
+      font: 700 16px/1 "IBM Plex Mono", monospace;
+    }
+    .rail li.hot .num { background: var(--red); }
+    .axis .line { width: 1px; flex: 1; min-height: 18px; background: rgba(40, 0, 1, .18); }
+    .phase { padding-bottom: 28px; }
+    .who {
+      font: 700 11px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--red);
+    }
+    .phase h3 { margin: 8px 0 10px; font-size: 28px; letter-spacing: -.03em; font-weight: 600; }
+    .phase p { color: var(--muted); }
+    .note {
+      margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+      background: #fff; border-left: 4px solid var(--red);
+    }
+    .note b {
+      display: block; margin-bottom: 4px;
+      font: 700 11px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--red);
+    }
+    .note span { color: var(--ink); font-size: 15px; }
+    .note.quiet { border-left-color: var(--wine); background: #fff; }
+    .note.quiet b { color: var(--wine); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    }
+    .card.future {
+      background: var(--wine); color: #fff; border-color: transparent;
+    }
+    .pill {
+      display: inline-block; margin-bottom: 12px; padding: 5px 10px; border-radius: 999px;
+      font: 700 10px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(229, 9, 20, .1); color: var(--red);
+    }
+    .card.future .pill { background: rgba(255, 235, 200, .14); color: var(--cream); }
+    .card h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.03em; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card.future p { color: rgba(255, 255, 255, .78); }
+    .card .fine { display: block; margin-top: 12px; color: var(--blush); font-size: 13px; }
+    .join {
+      margin-top: 14px; color: var(--ink); font-size: 16px;
+    }
+    .callout {
+      margin-top: 8px; padding: 18px 20px; border-radius: var(--radius);
+      background: var(--cream); color: var(--wine);
+    }
+    .callout strong { display: block; margin-bottom: 4px; font-size: 16px; }
+    .band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .role { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .role h3 { font-size: 20px; letter-spacing: -.03em; margin: 8px 0; }
+    .role p { color: var(--muted); font-size: 15px; }
+    .table-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th {
+      font: 700 11px/1.3 "IBM Plex Mono", monospace;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+      background: #faf9f8;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td.owner { font-weight: 600; }
+    tr.mark td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+    tr.shift td { background: #fff8f3; }
+    .close {
+      background: var(--wine); color: #fff;
+    }
+    .close .kicker { color: var(--cream); }
+    .close p { max-width: 760px; color: rgba(255, 255, 255, .8); font-size: 20px; }
+    footer {
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      max-width: 1120px; margin: 0 auto; padding: 28px;
+      color: var(--muted); font-size: 13px;
+    }
+    footer strong { color: var(--ink); }
+    @media (max-width: 860px) {
+      .header { align-items: flex-start; flex-direction: column; }
+      nav { flex-wrap: wrap; gap: 14px; }
+      .hero-inner, .split, .pair, .roles { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 48px; }
+      .wrap { padding: 48px 20px; }
+    }
+    @media print {
+      .header, .topline { position: static; }
+      .hero, .close, .card.future { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="header">
+    <a class="brand" href="#topo">
+      <img src="assets/logo-v4.png" alt="V4 Company" />
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span>
+        <strong>Nunes&amp;Co</strong>
+        <small>V4 Company</small>
+      </span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#fluxo">Fluxo</a>
+      <a href="#cenarios">Cenários</a>
+      <a href="#passagens">Passagens</a>
+      <a href="#responsaveis">Responsáveis</a>
+    </nav>
+  </header>
+
+  <header class="hero" id="topo">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Operação · Expansão</p>
+        <h1>Passagem de bastão</h1>
+        <p class="lede">Do fechamento da venda ao agendamento do Kick-off, o cliente tem um responsável nomeado no grupo. A conversa passa do Closer para a Líder de Expansão e, no mesmo dia da Growth Class, para o Consultor.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2</b><span>Passagens no grupo do cliente</span></div>
+        <div class="stat"><b>4</b><span>Papéis no fluxo</span></div>
+        <div class="stat"><b>1</b><span>Ponto que muda com a agenda</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" id="fluxo">
+      <p class="kicker">O caminho</p>
+      <h2>Do fechamento ao Kick-off</h2>
+      <p class="intro">Quatro papéis, duas passagens no grupo e uma transição interna. As etapas em vermelho são as trocas de dono da conversa com o cliente.</p>
+      <div class="map" aria-label="Sequência do fluxo">
+        <span>Fechamento</span><i>→</i>
+        <span class="hot">Passagem 1</span><i>→</i>
+        <span>Growth Class</span><i>→</i>
+        <span>Direcionamento</span><i>→</i>
+        <span>Atribuição</span><i>→</i>
+        <span class="hot">Passagem 2</span><i>→</i>
+        <span>Kick-off</span>
+      </div>
+
+      <ol class="rail">
+        <li class="hot">
+          <div class="axis"><div class="num">1</div><div class="line"></div></div>
+          <div class="phase">
+            <p class="who">Closer</p>
+            <h3>Fechamento e primeira passagem</h3>
+            <p>O Closer fecha a venda. Na sequência, marca a Líder de Expansão no grupo de WhatsApp do cliente e contextualiza a responsabilidade dela na jornada.</p>
+            <div class="note">
+              <b>Passagem de bastão no grupo</b>
+              <span>A comunicação com o cliente e a condução da próxima etapa passam para a Líder de Expansão. Esta passagem permanece com o Closer nos dois cenários.</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="axis"><div class="num">2</div><div class="line"></div></div>
+          <div class="phase" id="cenarios">
+            <p class="who">Líder de Expansão</p>
+            <h3>Apresentação e Growth Class</h3>
+            <p>O que muda com a agenda é só quem marca a reunião. A condução continua com a Líder de Expansão.</p>
+            <div class="split">
+              <article class="card">
+                <span class="pill">Em operação</span>
+                <h3>A Líder agenda a Growth Class</h3>
+                <p>Ao ser marcada no grupo, ela agradece, se apresenta como responsável pelo acompanhamento e combina a reunião com o cliente. O contato parte dela porque ainda não há acesso à agenda corporativa, e os Closers não acessam a agenda pessoal dela.</p>
+              </article>
+              <article class="card future">
+                <span class="pill">Após o acesso</span>
+                <h3>O Closer agenda em slot publicado</h3>
+                <p>A Líder deixa horários definidos na agenda. Na passagem de bastão, o Closer marca a Growth Class em um desses horários, e a Líder chega ao grupo com a reunião já agendada, para assumir o relacionamento e conduzir.</p>
+                <span class="fine">Condição: agenda corporativa liberada para a Líder e permissão dos Closers para agendar nos slots publicados.</span>
+              </article>
+            </div>
+            <p class="join">Os dois caminhos se encontram na reunião. A Líder conduz a Growth Class para gerar consciência, educar o cliente, reforçar o valor da solução adquirida e alinhar as expectativas sobre os próximos passos.</p>
+          </div>
+        </li>
+        <li>
+          <div class="axis"><div class="num">3</div><div class="line"></div></div>
+          <div class="phase">
+            <p class="who">Líder de Expansão</p>
+            <h3>Direcionamento depois da reunião</h3>
+            <p>A Líder agradece a participação do cliente, compartilha o formulário para coletar informações e direcionar os próximos passos, e sinaliza a Coordenação FF com o perfil do negócio, o contexto do cliente e as principais informações levantadas na Growth Class.</p>
+            <div class="note quiet">
+              <b>Transição interna</b>
+              <span>O briefing fica com a Coordenação FF. Essa troca acontece fora do grupo do cliente.</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="axis"><div class="num">4</div><div class="line"></div></div>
+          <div class="phase">
+            <p class="who">Coordenação FF</p>
+            <h3>Atribuição do projeto</h3>
+            <p>Com base no briefing, a Coordenação FF direciona e atribui o projeto ao consultor responsável. A condução da próxima etapa operacional passa a ser dele.</p>
+          </div>
+        </li>
+        <li class="hot">
+          <div class="axis"><div class="num">5</div></div>
+          <div class="phase">
+            <p class="who">Líder de Expansão → Consultor</p>
+            <h3>Segunda passagem e Kick-off</h3>
+            <p>Ainda no mesmo dia da Growth Class, a Líder volta ao grupo, apresenta o consultor e faz a segunda passagem de bastão.</p>
+            <div class="note">
+              <b>Passagem de bastão no grupo</b>
+              <span>O Consultor assume a comunicação com o cliente e agenda a reunião de Kick-off.</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>A cadeia do mesmo dia permanece</strong>
+        Para a segunda passagem acontecer no dia da Growth Class, a sinalização e a atribuição do consultor precisam sair nesse mesmo dia. A liberação da agenda tira a espera para marcar a Growth Class. A sequência depois da reunião é a mesma nos dois cenários.
+      </div>
+    </section>
+
+    <section class="band" id="passagens">
+      <div class="wrap">
+        <p class="kicker">Troca de dono</p>
+        <h2>Pontos de passagem</h2>
+        <p class="intro">Duas passagens acontecem na frente do cliente. A atribuição do consultor fica entre elas, fora do grupo.</p>
+        <div class="pair">
+          <article class="card">
+            <span class="pill">No grupo</span>
+            <h3>Passagem 1 · Closer para a Líder</h3>
+            <p>Logo após o fechamento, no grupo de WhatsApp do cliente. O Closer contextualiza a jornada. A Líder de Expansão assume a comunicação e a condução da etapa seguinte.</p>
+          </article>
+          <article class="card">
+            <span class="pill">No grupo</span>
+            <h3>Passagem 2 · Líder para o Consultor</h3>
+            <p>No mesmo grupo, ainda no dia da Growth Class. A Líder apresenta o consultor. Ele assume a comunicação e agenda o Kick-off.</p>
+          </article>
+        </div>
+        <div class="note quiet" style="margin-top:14px">
+          <b>Transição interna · Líder → Coordenação FF → Consultor</b>
+          <span>A Líder envia o briefing e a Coordenação FF atribui o consultor. A passagem 2 só chega ao cliente depois dessa atribuição.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="responsaveis">
+      <p class="kicker">Um dono por atividade</p>
+      <h2>Quem faz o quê</h2>
+      <p class="intro">Onde o dono se repete, a atividade permanece. O agendamento da Growth Class e a publicação dos slots são as únicas trocas de responsável. As linhas marcadas são as passagens no grupo.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Etapa</th>
+              <th>Hoje</th>
+              <th>Com a agenda</th>
+              <th>Entrega</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fechamento da venda</td>
+              <td class="owner">Closer</td>
+              <td class="owner">Closer</td>
+              <td>Venda fechada</td>
+            </tr>
+            <tr class="mark">
+              <td>1ª passagem no grupo</td>
+              <td class="owner">Closer</td>
+              <td class="owner">Closer</td>
+              <td>Marcação da Líder e contexto da jornada</td>
+            </tr>
+            <tr class="shift">
+              <td>Agendamento da Growth Class</td>
+              <td class="owner">Líder de Expansão</td>
+              <td class="owner">Closer</td>
+              <td>Data da Growth Class com o cliente</td>
+            </tr>
+            <tr class="shift">
+              <td>Publicação dos slots</td>
+              <td>Não se aplica</td>
+              <td class="owner">Líder de Expansão</td>
+              <td>Horários abertos para os Closers agendarem</td>
+            </tr>
+            <tr>
+              <td>Entrada no grupo</td>
+              <td class="owner">Líder de Expansão</td>
+              <td class="owner">Líder de Expansão</td>
+              <td>Apresentação como responsável pelo acompanhamento. Com a agenda, a Growth Class já chega marcada.</td>
+            </tr>
+            <tr>
+              <td>Growth Class</td>
+              <td class="owner">Líder de Expansão</td>
+              <td class="owner">Líder de Expansão</td>
+              <td>Consciência, educação, valor e alinhamento dos próximos passos</td>
+            </tr>
+            <tr>
+              <td>Agradecimento e formulário</td>
+              <td class="owner">Líder de Expansão</td>
+              <td class="owner">Líder de Expansão</td>
+              <td>Formulário para coletar informações e direcionar os próximos passos</td>
+            </tr>
+            <tr>
+              <td>Sinalização</td>
+              <td class="owner">Líder de Expansão</td>
+              <td class="owner">Líder de Expansão</td>
+              <td>Perfil do negócio, contexto do cliente e informações da Growth Class</td>
+            </tr>
+            <tr>
+              <td>Atribuição do consultor</td>
+              <td class="owner">Coordenação FF</td>
+              <td class="owner">Coordenação FF</td>
+              <td>Consultor definido para a etapa operacional</td>
+            </tr>
+            <tr class="mark">
+              <td>2ª passagem no grupo</td>
+              <td class="owner">Líder de Expansão</td>
+              <td class="owner">Líder de Expansão</td>
+              <td>Apresentação do consultor, no mesmo dia da Growth Class</td>
+            </tr>
+            <tr>
+              <td>Agendamento do Kick-off</td>
+              <td class="owner">Consultor</td>
+              <td class="owner">Consultor</td>
+              <td>Reunião de Kick-off marcada com o cliente</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="roles">
+        <article class="role">
+          <p class="who">Closer</p>
+          <h3>Até a passagem 1</h3>
+          <p>Fecha a venda e faz a primeira passagem no grupo. Com a agenda liberada, também agenda a Growth Class em um slot já publicado.</p>
+        </article>
+        <article class="role">
+          <p class="who">Líder de Expansão</p>
+          <h3>Entre as duas passagens</h3>
+          <p>Conduz o relacionamento, a Growth Class, o agradecimento, o formulário, o briefing e a apresentação do consultor. Com a agenda liberada, publica os slots.</p>
+        </article>
+        <article class="role">
+          <p class="who">Coordenação FF</p>
+          <h3>Fora do grupo</h3>
+          <p>Recebe o briefing e atribui o consultor. Atua entre a Growth Class e a segunda passagem.</p>
+        </article>
+        <article class="role">
+          <p class="who">Consultor</p>
+          <h3>A partir da passagem 2</h3>
+          <p>Entra na conversa na segunda passagem, assume a comunicação e agenda o Kick-off.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="wrap">
+        <p class="kicker">Sequência de donos</p>
+        <h2>Um responsável por vez</h2>
+        <p>O Closer conduz até a passagem 1. A Líder de Expansão conduz da passagem 1 até a passagem 2. A Coordenação FF atribui o consultor nesse intervalo, fora do grupo. O Consultor conduz a partir da passagem 2, começando pelo agendamento do Kick-off.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>Nunes&amp;Co</strong> · V4 Company</span>
+    <span>Desenho operacional interno · Dezembro de 2026</span>
+  </footer>
+</body>
+</html>
